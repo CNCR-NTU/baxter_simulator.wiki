@@ -1,1 +1,1 @@
-2020 (c) CNCR group 
+2020 Nottingham Trent University (c) CNCR group 
