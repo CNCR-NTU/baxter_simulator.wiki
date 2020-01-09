@@ -6,6 +6,7 @@ Necessary files for the Gazebo™ simulation of the Baxter Research Robot from R
 * ROS Melodic
 * Gazzebo
 * Moveit
+* Terminator
 
 Ensure the following software packages are installed:
 
@@ -40,61 +41,30 @@ Use baxter.sh - it has a special hook for sim:
     $ cp src/baxter/baxter.sh .
 ```
 ** Edit `baxter.sh` and change distribution to `melodic`
-###Edit the your_ip value in baxter.sh
+###Edit the your_ip value in baxter.sh and replace it by `127.0.0.1`
 
-    Run the script with sim specified:
+## Terminal 1
 ```
-    $ ./baxter.sh sim
+$ cd catkin_ws
+$ ./baxter.sh sim
+$ roslaunch baxter_gazebo baxter_world.launch
 ```
-Simulation
-
-    Start simulation with controllers:
+## Terminal 2
 ```
-    $ roslaunch baxter_gazebo baxter_world.launch
+$ cd catkin_ws
+$ ./baxter.sh sim
+$ rosrun baxter_tools enable_robot.py -e
+$ rosrun baxter_tools tuck_arms.py -u
 ```
-By default the robot would be in disabled state. To enable, run the enable_robot script from the baxter_tools package. To start and switch the controllers, use the JointCommand topic as documented in the Baxter SDK.
-
-Optional: Test/tune the velocity controllers or position controllers using a RQT dashboard GUI. Make sure you are in the right joint command mode when using these:
+## Terminal 3
 ```
-    $ roslaunch baxter_sim_hardware baxter_sdk_position_rqt.launch
+$ cd catkin_ws
+$ ./baxter.sh sim
+$ rosrun baxter_interface joint_trajectory_action_server.py
 ```
-    or
+## Terminal 4
 ```
-    $ roslaunch baxter_sim_hardware baxter_sdk_velocity_rqt.launch 
+$ cd catkin_ws
+$ ./baxter.sh sim
+$ roslaunch baxter_moveit_config demo_baxter.launch right_electric_gripper:=true left_electric_gripper:=true
 ```
-Run SDK Examples
-
-    Start Wobbler example:
-```
-    $ ./baxter.sh sim
-    $ rosrun baxter_examples joint_velocity_wobbler.py
-```
-    Start keyboard joint position example:
-```
-    $ ./baxter.sh sim
-    $ rosrun baxter_examples joint_position_keyboard.py
-```
-    For additional information on the interfaces that are implemented with this release, visit the Simulator - API page, and the view the list of [examples] (https://docs.google.com/a/rethinkrobotics.com/spreadsheet/ccc?key=0AuwgVjo4IL7VdHJudVFRQUVqQ1JKS3VKYldYd19heXc&usp=sharing#gid=0) working
-
-Start MoveIt
-
-Works with simulation or hardware:
-
-    Check out the Baxter MoveIt configuration package into your ROS workspace and rebuild:
-```
-    $ cd ~/catkin_ws/src
-    $ git clone https://github.com/ros-planning/moveit_robots.git
-    $ source /opt/ros/melodic/setup.bash
-    $ cd ..
-    $ catkin_make
-    $ catkin_make install 
-```
-    Start Trajectory Controller:
-```
-    $ rosrun baxter_interface joint_trajectory_action_server.py
-```
-    Start MoveIt:
-```
-    $ roslaunch baxter_moveit_config demo_baxter.launch
-```
-
