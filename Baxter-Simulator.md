@@ -43,6 +43,27 @@ Use baxter.sh - it has a special hook for sim:
 ** Edit `baxter.sh` and change distribution to `melodic`
 ###Edit the your_ip value in baxter.sh and replace it by `127.0.0.1`
 
+
+# Alternate option: Use the docker container
+1. Setup docker as explained [here](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-18-04)
+
+2. Download the docker image and launch file from [here][http://im/owncloud/index.php/s/IwwRxvdALrq7A5d]
+
+3. Load the docker image 
+```
+$ docker load lxde_ros-latest.tar.xz
+```
+
+4. Launch the container
+```
+% ./lauchLXDE.sh
+```
+5. Access the container from a vnc client
+* Connect to the container by using `localhost:5901`
+* enter the password `root`
+
+# Launch the simulator from the container
+Open terminator and
 ## Terminal 1
 ```
 $ cd catkin_ws
