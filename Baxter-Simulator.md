@@ -45,7 +45,7 @@ Use baxter.sh - it has a special hook for sim:
 
 
 # Alternate option: Use the docker container
-
+![](https://github.com/CNCR-NTU/baxter_simulator/blob/master/lxde.png)
 
 1. Setup docker as explained [here](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-18-04)
 
